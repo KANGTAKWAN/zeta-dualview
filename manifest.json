@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "제타 듀얼뷰",
+  "version": "0.4.0",
+  "description": "제타 채팅방 두 개를 한 화면에 나란히 띄우고, 한쪽 대사를 반대편 입력창으로 인용합니다.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://zeta-ai.io/*",
+        "https://frame.pingpong.ai/*"
+      ],
+      "js": [
+        "src/config.js",
+        "src/ui.js",
+        "src/chat-surface.js",
+        "src/split-shell.js",
+        "src/pane-bridge.js",
+        "src/scene-bridge.js",
+        "src/main.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}
